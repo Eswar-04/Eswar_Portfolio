@@ -444,7 +444,7 @@ document.querySelectorAll('.edu-card, .ach-card').forEach(card => {
 });
 
 /* ============================================================
-   16. CONTACT FORM — submit handler
+   16. CONTACT FORM — submit handler (EmailJS)
    ============================================================ */
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
@@ -454,25 +454,45 @@ if (contactForm) {
     const span = btn.querySelector('span');
     const icon = btn.querySelector('i');
 
-    btn.disabled  = true;
+    btn.disabled     = true;
     span.textContent = 'Sending...';
     icon.className   = 'fas fa-spinner fa-spin';
 
-    setTimeout(() => {
-      span.textContent = 'Message Sent!';
-      icon.className   = 'fas fa-check';
-      btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
-      btn.style.boxShadow  = '0 0 30px rgba(34,197,94,0.4)';
+    const templateParams = {
+      from_name:  document.getElementById('name').value,
+      from_email: document.getElementById('email').value,
+      title:      document.getElementById('subject').value,
+      message:    document.getElementById('message').value,
+    };
 
-      setTimeout(() => {
-        span.textContent = 'Send Message';
-        icon.className   = 'fas fa-paper-plane';
-        btn.disabled     = false;
-        btn.style.background = '';
-        btn.style.boxShadow  = '';
-        contactForm.reset();
-      }, 3000);
-    }, 1500);
+    emailjs.send('service_5dbiqja', 'template_neci2jh', templateParams)
+      .then(() => {
+        span.textContent = 'Message Sent!';
+        icon.className   = 'fas fa-check';
+        btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+        btn.style.boxShadow  = '0 0 30px rgba(34,197,94,0.4)';
+
+        setTimeout(() => {
+          span.textContent     = 'Send Message';
+          icon.className       = 'fas fa-paper-plane';
+          btn.disabled         = false;
+          btn.style.background = '';
+          btn.style.boxShadow  = '';
+          contactForm.reset();
+        }, 3000);
+      })
+      .catch(() => {
+        span.textContent     = 'Failed. Try again.';
+        icon.className       = 'fas fa-exclamation-triangle';
+        btn.style.background = 'linear-gradient(135deg,#ef4444,#dc2626)';
+
+        setTimeout(() => {
+          span.textContent     = 'Send Message';
+          icon.className       = 'fas fa-paper-plane';
+          btn.disabled         = false;
+          btn.style.background = '';
+        }, 3000);
+      });
   });
 }
 
