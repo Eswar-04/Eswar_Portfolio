@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muthu Eswar U — Software Engineer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ========== CANVAS BG ========== -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ========== CURSOR ========== -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ========== LOADER ========== -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-text">ME</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ========== NAV ========== -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <span class="logo-bracket">&lt;</span>Eswar<span class="logo-bracket">/&gt;</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#education" class="nav-link">Education</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="mailto:muthueswar04@gmail.com" class="btn-hire">Hire Me</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ========== MOBILE MENU ========== -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#hero" class="mob-link">Home</a></li>
+      <li><a href="#about" class="mob-link">About</a></li>
+      <li><a href="#skills" class="mob-link">Skills</a></li>
+      <li><a href="#experience" class="mob-link">Experience</a></li>
+      <li><a href="#projects" class="mob-link">Projects</a></li>
+      <li><a href="#education" class="mob-link">Education</a></li>
+      <li><a href="#contact" class="mob-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ================================================================
+       ARCHITECTURE MODALS
+  ================================================================ -->
+
+  <!-- Modal: Clerkxpress -->
+  <div class="arch-modal" id="modal-clerkxpress" role="dialog" aria-modal="true" aria-labelledby="modal-clerkxpress-title">
+    <div class="arch-modal-backdrop"></div>
+    <div class="arch-modal-box">
+      <button class="arch-modal-close" aria-label="Close">&times;</button>
+      <div class="arch-modal-header">
+        <div class="arch-modal-icon"><i class="fas fa-paw"></i></div>
+        <div>
+          <h2 id="modal-clerkxpress-title">Clerkxpress</h2>
+          <p>Dog License Management &amp; Microservices Platform</p>
+        </div>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-bullseye"></i> Core Objective</h3>
+        <p>A full-stack Dog License Management System with microservices orchestration, SSO authentication, and event-driven async messaging for municipalities and license authorities.</p>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-star"></i> Key Highlights</h3>
+        <ul class="arch-list">
+          <li>Built end-to-end CRUD workflows using Next.js frontend and Spring Boot backend.</li>
+          <li>Containerised all services with Docker and orchestrated deployment on Kubernetes for scalability.</li>
+          <li>Integrated Keycloak for Single Sign-On (SSO) and role-based access control.</li>
+          <li>Implemented RabbitMQ for event-driven async messaging across microservices.</li>
+        </ul>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-project-diagram"></i> System Architecture</h3>
+        <div class="arch-diagram">
+          <div class="arch-node client-node">
+            <div class="arch-node-icon"><i class="fab fa-react"></i></div>
+            <div class="arch-node-label">CLIENT</div>
+            <div class="arch-node-sub">Next.js UI / Browser</div>
+          </div>
+          <div class="arch-arrow-wrap">
+            <div class="arch-arrow-line"></div>
+            <span class="arch-arrow-label">HTTP / REST</span>
+          </div>
+          <div class="arch-node gateway-node">
+            <div class="arch-node-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="arch-node-label">API GATEWAY</div>
+            <div class="arch-node-sub">Keycloak SSO + Auth</div>
+          </div>
+          <div class="arch-arrow-wrap">
+            <div class="arch-arrow-line"></div>
+            <span class="arch-arrow-label">Secured Requests</span>
+          </div>
+          <div class="arch-node controller-node">
+            <div class="arch-node-icon"><i class="fas fa-leaf"></i></div>
+            <div class="arch-node-label">MICROSERVICES</div>
+            <div class="arch-node-sub">Spring Boot Controllers</div>
+          </div>
+          <div class="arch-split-arrows">
+            <div class="arch-split-left">
+              <div class="arch-arrow-line short"></div>
+              <div class="arch-node engine-node small">
+                <div class="arch-node-icon"><i class="fas fa-database"></i></div>
+                <div class="arch-node-label">DATABASE</div>
+                <div class="arch-node-sub">PostgreSQL</div>
+              </div>
+            </div>
+            <div class="arch-split-right">
+              <div class="arch-arrow-line short"></div>
+              <div class="arch-node mq-node small">
+                <div class="arch-node-icon"><i class="fas fa-exchange-alt"></i></div>
+                <div class="arch-node-label">MESSAGE BUS</div>
+                <div class="arch-node-sub">RabbitMQ</div>
+              </div>
+            </div>
+          </div>
+          <div class="arch-arrow-wrap">
+            <div class="arch-arrow-line"></div>
+            <span class="arch-arrow-label">Docker + Kubernetes</span>
+          </div>
+          <div class="arch-node infra-node">
+            <div class="arch-node-icon"><i class="fab fa-docker"></i></div>
+            <div class="arch-node-label">INFRASTRUCTURE</div>
+            <div class="arch-node-sub">Docker Containers · K8s Orchestration</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-layer-group"></i> Infrastructure &amp; Stack</h3>
+        <div class="arch-stack-pills">
+          <span class="asp java">Next.js</span>
+          <span class="asp spring">Spring Boot</span>
+          <span class="asp docker">Docker</span>
+          <span class="asp k8s">Kubernetes</span>
+          <span class="asp keycloak">Keycloak</span>
+          <span class="asp pg">PostgreSQL</span>
+          <span class="asp mq">RabbitMQ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: AR Shopping Assistant -->
+  <div class="arch-modal" id="modal-ar" role="dialog" aria-modal="true" aria-labelledby="modal-ar-title">
+    <div class="arch-modal-backdrop"></div>
+    <div class="arch-modal-box">
+      <button class="arch-modal-close" aria-label="Close">&times;</button>
+      <div class="arch-modal-header">
+        <div class="arch-modal-icon pink"><i class="fas fa-vr-cardboard"></i></div>
+        <div>
+          <h2 id="modal-ar-title">AR Shopping Assistant</h2>
+          <p>Augmented Reality Shopping Experience</p>
+        </div>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-bullseye"></i> Core Objective</h3>
+        <p>An immersive AR shopping assistant that lets users virtually try on 3D products in real-time using their device camera, powered by WebXR and Three.js — reducing customer decision time significantly.</p>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-star"></i> Key Highlights</h3>
+        <ul class="arch-list">
+          <li>Real-time 3D product visualisation using WebXR API and Three.js rendering engine.</li>
+          <li>ReactJS + TailwindCSS frontend with smooth AR overlay and UI controls.</li>
+          <li>FastAPI backend handling product data, 3D model serving, and session management.</li>
+          <li>Real-time indoor navigation to guide users to physical product locations in stores.</li>
+        </ul>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-project-diagram"></i> System Architecture</h3>
+        <div class="arch-diagram">
+          <div class="arch-node client-node">
+            <div class="arch-node-icon"><i class="fab fa-react"></i></div>
+            <div class="arch-node-label">CLIENT</div>
+            <div class="arch-node-sub">ReactJS + TailwindCSS UI</div>
+          </div>
+          <div class="arch-arrow-wrap">
+            <div class="arch-arrow-line"></div>
+            <span class="arch-arrow-label">WebXR Session / Camera Feed</span>
+          </div>
+          <div class="arch-node controller-node pink-node">
+            <div class="arch-node-icon"><i class="fas fa-cube"></i></div>
+            <div class="arch-node-label">AR ENGINE</div>
+            <div class="arch-node-sub">Three.js · WebXR API · 3D Renderer</div>
+          </div>
+          <div class="arch-arrow-wrap">
+            <div class="arch-arrow-line"></div>
+            <span class="arch-arrow-label">REST API Calls</span>
+          </div>
+          <div class="arch-node gateway-node">
+            <div class="arch-node-icon"><i class="fas fa-bolt"></i></div>
+            <div class="arch-node-label">BACKEND API</div>
+            <div class="arch-node-sub">FastAPI — Product &amp; Model Service</div>
+          </div>
+          <div class="arch-split-arrows">
+            <div class="arch-split-left">
+              <div class="arch-arrow-line short"></div>
+              <div class="arch-node engine-node small">
+                <div class="arch-node-icon"><i class="fas fa-box-open"></i></div>
+                <div class="arch-node-label">3D MODELS</div>
+                <div class="arch-node-sub">Product Assets</div>
+              </div>
+            </div>
+            <div class="arch-split-right">
+              <div class="arch-arrow-line short"></div>
+              <div class="arch-node mq-node small">
+                <div class="arch-node-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <div class="arch-node-label">NAVIGATION</div>
+                <div class="arch-node-sub">Indoor Routing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-layer-group"></i> Infrastructure &amp; Stack</h3>
+        <div class="arch-stack-pills">
+          <span class="asp java">ReactJS</span>
+          <span class="asp spring">FastAPI</span>
+          <span class="asp docker">Three.js</span>
+          <span class="asp k8s">WebXR</span>
+          <span class="asp keycloak">TailwindCSS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: SocialConnect -->
+  <div class="arch-modal" id="modal-social" role="dialog" aria-modal="true" aria-labelledby="modal-social-title">
+    <div class="arch-modal-backdrop"></div>
+    <div class="arch-modal-box">
+      <button class="arch-modal-close" aria-label="Close">&times;</button>
+      <div class="arch-modal-header">
+        <div class="arch-modal-icon cyan"><i class="fas fa-shield-alt"></i></div>
+        <div>
+          <h2 id="modal-social-title">SocialConnect</h2>
+          <p>Real-Time Toxicity Detection &amp; Content Safety Platform</p>
+        </div>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-bullseye"></i> Core Objective</h3>
+        <p>An AI-powered social platform with real-time multimodal toxicity detection across text, image, voice, and video — using Google Gemini 2.5 Flash to create a safer, more responsible online community.</p>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-star"></i> Key Highlights</h3>
+        <ul class="arch-list">
+          <li>Real-time toxicity detection across text, image, voice, and video using Gemini 2.5 Flash API.</li>
+          <li>Toxicity streak system for behavioral tracking with automated warnings, restrictions, and bans.</li>
+          <li>Safe Mode &amp; Reward System with child-safe filtering and token/badge incentives for responsible use.</li>
+          <li>Supabase backend for real-time database, auth, and storage with React.js frontend.</li>
+        </ul>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-project-diagram"></i> System Architecture</h3>
+        <div class="arch-diagram">
+          <div class="arch-node client-node">
+            <div class="arch-node-icon"><i class="fab fa-react"></i></div>
+            <div class="arch-node-label">CLIENT</div>
+            <div class="arch-node-sub">React.js Social Feed UI</div>
+          </div>
+          <div class="arch-arrow-wrap">
+            <div class="arch-arrow-line"></div>
+            <span class="arch-arrow-label">User Content (Text / Image / Voice / Video)</span>
+          </div>
+          <div class="arch-node controller-node cyan-node">
+            <div class="arch-node-icon"><i class="fas fa-robot"></i></div>
+            <div class="arch-node-label">AI SAFETY ENGINE</div>
+            <div class="arch-node-sub">Gemini 2.5 Flash — Multimodal Analysis</div>
+          </div>
+          <div class="arch-split-arrows">
+            <div class="arch-split-left">
+              <div class="arch-arrow-line short"></div>
+              <div class="arch-node engine-node small">
+                <div class="arch-node-icon"><i class="fas fa-gavel"></i></div>
+                <div class="arch-node-label">MODERATION</div>
+                <div class="arch-node-sub">Warn · Restrict · Ban</div>
+              </div>
+            </div>
+            <div class="arch-split-right">
+              <div class="arch-arrow-line short"></div>
+              <div class="arch-node mq-node small">
+                <div class="arch-node-icon"><i class="fas fa-medal"></i></div>
+                <div class="arch-node-label">REWARDS</div>
+                <div class="arch-node-sub">Tokens · Badges · Safe Mode</div>
+              </div>
+            </div>
+          </div>
+          <div class="arch-arrow-wrap">
+            <div class="arch-arrow-line"></div>
+            <span class="arch-arrow-label">Realtime DB + Auth + Storage</span>
+          </div>
+          <div class="arch-node infra-node cyan-infra">
+            <div class="arch-node-icon"><i class="fas fa-database"></i></div>
+            <div class="arch-node-label">SUPABASE</div>
+            <div class="arch-node-sub">PostgreSQL · Auth · Realtime · Storage</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-section">
+        <h3><i class="fas fa-layer-group"></i> Infrastructure &amp; Stack</h3>
+        <div class="arch-stack-pills">
+          <span class="asp java">React.js</span>
+          <span class="asp spring">Gemini 2.5 Flash</span>
+          <span class="asp docker">Supabase</span>
+          <span class="asp k8s">GenAI</span>
+          <span class="asp keycloak">RAG Pipelines</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-badge reveal-up">
+        <span class="badge-dot"></span> Available for full-time roles
+      </div>
+      <h1 class="hero-title reveal-up">
+        <span class="title-line">Muthu</span>
+        <span class="title-line gradient-text">Eswar U</span>
+      </h1>
+      <div class="hero-role reveal-up">
+        <span class="role-static">I build </span>
+        <span class="role-typed" id="typedText"></span>
+        <span class="cursor-blink">|</span>
+      </div>
+      <p class="hero-desc reveal-up">
+        Recently passed out B.Tech CS graduate with hands-on experience in full-stack development,
+        microservices architecture, and AI-powered applications. Crafting scalable,
+        event-driven systems that make an impact.
+      </p>
+      <div class="hero-btns reveal-up">
+        <a href="#projects" class="btn-primary">
+          <span>View Projects</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#contact" class="btn-secondary">
+          <span>Get in Touch</span>
+        </a>
+        <button class="btn-secondary btn-resume-hero" data-open-resume aria-label="View Resume">
+          <i class="fas fa-file-alt"></i>
+          <span>Resume</span>
+        </button>
+      </div>
+      <div class="hero-socials reveal-up">
+        <a href="https://github.com/Eswar-04" target="_blank" class="social-icon" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/muthu-eswar-u" target="_blank" class="social-icon" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="mailto:muthueswar04@gmail.com" class="social-icon" aria-label="Email">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-3d-card" id="hero3dCard">
+        <div class="card-glow"></div>
+        <div class="card-avatar">
+          <div class="avatar-ring ring1"></div>
+          <div class="avatar-ring ring2"></div>
+          <div class="avatar-ring ring3"></div>
+          <div class="avatar-initials">ME</div>
+        </div>
+        <div class="card-orbit">
+          <div class="orbit-item" style="--i:0"><i class="fab fa-java"></i></div>
+          <div class="orbit-item" style="--i:1"><i class="fab fa-react"></i></div>
+          <div class="orbit-item" style="--i:2"><i class="fab fa-docker"></i></div>
+          <div class="orbit-item" style="--i:3"><i class="fab fa-github"></i></div>
+          <div class="orbit-item" style="--i:4"><i class="fas fa-database"></i></div>
+          <div class="orbit-item" style="--i:5"><i class="fas fa-cube"></i></div>
+        </div>
+        <div class="floating-tags">
+          <span class="ftag" style="--d:0s">Spring Boot</span>
+          <span class="ftag" style="--d:0.5s">React.js</span>
+          <span class="ftag" style="--d:1s">Kubernetes</span>
+          <span class="ftag" style="--d:1.5s">AI/ML</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <div class="section-header reveal-up">
+      <span class="section-tag">Who I Am</span>
+      <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card-3d reveal-left" id="aboutCard">
+        <div class="about-card-inner">
+          <div class="about-card-front">
+            <div class="about-avatar-big">
+              <div class="aa-ring"></div>
+              <div class="aa-initials">ME</div>
+              <div class="aa-status"><span class="status-dot"></span> Open to work</div>
+            </div>
+            <div class="about-quick-stats">
+              <div class="qstat">
+                <span class="qstat-num" data-target="3">0</span>
+                <span class="qstat-label">Projects</span>
+              </div>
+              <div class="qstat">
+                <span class="qstat-num" data-target="2">0</span>
+                <span class="qstat-label">Internships</span>
+              </div>
+              <div class="qstat">
+                <span class="qstat-num" data-target="8">0</span>
+                <span class="qstat-label">CGPA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <p class="about-para">
+          Hey! I'm <strong>Muthu Eswar U</strong>, a recently passed out B.Tech Computer Science &amp; Business Systems graduate
+          from <strong>Francis Xavier Engineering College</strong>, Tamil Nadu.
+        </p>
+        <p class="about-para">
+          I specialize in <strong>full-stack development</strong> with Spring Boot and React.js, and love
+          architecting <strong>microservices</strong> with Docker &amp; Kubernetes. I'm also deeply interested
+          in <strong>AI-powered applications</strong> — from RAG pipelines to real-time GenAI integrations.
+        </p>
+        <p class="about-para">
+          I interned at <strong>Skillrank INC (Remote)</strong> where I worked on 2 real-time client projects,
+          building RESTful APIs and backend modules. I'm actively looking for full-time SWE roles.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <i class="fas fa-trophy"></i>
+            <span>1st Place — State-Level Project Presentation (Tamil Nadu)</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-certificate"></i>
+            <span>NPTEL Certified — Internet of Things (IoT)</span>
+          </div>
+          <div class="highlight-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Chennai, Tamil Nadu</span>
+          </div>
+        </div>
+        <a href="mailto:muthueswar04@gmail.com" class="btn-primary" style="margin-top:1.5rem;display:inline-flex">
+          <span>Let's Connect</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section id="skills">
+    <div class="section-header reveal-up">
+      <span class="section-tag">What I Know</span>
+      <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+    </div>
+    <div class="skills-universe reveal-up">
+
+      <!-- Language -->
+      <div class="skill-category">
+        <div class="skill-cat-header"><i class="fas fa-code"></i><span>Language</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill" data-level="90">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" class="skill-logo" />
+            <span>Java</span><div class="pill-glow"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backend -->
+      <div class="skill-category">
+        <div class="skill-cat-header"><i class="fas fa-server"></i><span>Backend</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill" data-level="88">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot" class="skill-logo" />
+            <span>Spring Boot</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="80">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt="FastAPI" class="skill-logo" />
+            <span>FastAPI</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="85">
+            <i class="fas fa-plug"></i><span>RESTful APIs</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="78">
+            <i class="fas fa-cubes"></i><span>Microservices</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="75">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg" alt="RabbitMQ" class="skill-logo" />
+            <span>RabbitMQ</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="72">
+            <i class="fas fa-key"></i><span>Keycloak</span><div class="pill-glow"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frontend -->
+      <div class="skill-category">
+        <div class="skill-cat-header"><i class="fas fa-palette"></i><span>Frontend</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill" data-level="87">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="skill-logo" />
+            <span>React.js</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="82">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js" class="skill-logo invert-logo" />
+            <span>Next.js</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="85">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="TailwindCSS" class="skill-logo" />
+            <span>TailwindCSS</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="75">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg" alt="Three.js" class="skill-logo invert-logo" />
+            <span>Three.js</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="70">
+            <i class="fas fa-vr-cardboard"></i><span>WebXR</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="68">
+            <i class="fas fa-mobile-alt"></i><span>FlutterFlow</span><div class="pill-glow"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI / GenAI -->
+      <div class="skill-category">
+        <div class="skill-cat-header"><i class="fas fa-brain"></i><span>AI / GenAI</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill ai-pill" data-level="75">
+            <i class="fas fa-robot"></i><span>RAG Pipelines</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill ai-pill" data-level="78">
+            <i class="fas fa-magic"></i><span>GenAI Integration</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill ai-pill" data-level="80">
+            <img src="https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg" alt="Gemini" class="skill-logo" />
+            <span>Gemini API</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill ai-pill" data-level="72">
+            <i class="fas fa-network-wired"></i><span>LLM APIs</span><div class="pill-glow"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Databases -->
+      <div class="skill-category">
+        <div class="skill-cat-header"><i class="fas fa-database"></i><span>Databases</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill" data-level="84">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="skill-logo" />
+            <span>PostgreSQL</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="80">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="skill-logo" />
+            <span>MySQL</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="76">
+            <img src="https://www.vectorlogo.zone/logos/supabase/supabase-icon.svg" alt="Supabase" class="skill-logo" />
+            <span>Supabase</span><div class="pill-glow"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DevOps & Tools -->
+      <div class="skill-category">
+        <div class="skill-cat-header"><i class="fab fa-docker"></i><span>DevOps &amp; Tools</span></div>
+        <div class="skill-pills">
+          <div class="skill-pill" data-level="83">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="skill-logo" />
+            <span>Docker</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="75">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes" class="skill-logo" />
+            <span>Kubernetes</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="88">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="skill-logo" />
+            <span>Git</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="88">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="skill-logo invert-logo" />
+            <span>GitHub</span><div class="pill-glow"></div>
+          </div>
+          <div class="skill-pill" data-level="75">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux" class="skill-logo" />
+            <span>Linux CLI</span><div class="pill-glow"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== EXPERIENCE ========== -->
+  <section id="experience">
+    <div class="section-header reveal-up">
+      <span class="section-tag">My Journey</span>
+      <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
+    </div>
+    <div class="timeline reveal-up">
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="tc-header">
+            <div>
+              <h3 class="tc-role">Software Development Intern</h3>
+              <p class="tc-company">Skillrank INC <span class="tc-remote">Remote</span></p>
+            </div>
+            <div class="tc-meta">
+              <span class="tc-date"><i class="fas fa-calendar-alt"></i> Aug 2025 – Dec 2025</span>
+              <div class="tc-tags">
+                <span>Spring Boot</span>
+                <span>RESTful APIs</span>
+                <span>Database Integration</span>
+              </div>
+            </div>
+          </div>
+          <ul class="tc-bullets">
+            <li><i class="fas fa-chevron-right"></i> Developed and maintained backend modules using Spring Boot, implementing RESTful APIs across 2 real-time client projects.</li>
+            <li><i class="fas fa-chevron-right"></i> Worked with relational databases for schema design, query optimisation, and application logic implementation.</li>
+            <li><i class="fas fa-chevron-right"></i> Collaborated with the development team on design, implementation, and QA cycles from requirement to delivery.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects">
+    <div class="section-header reveal-up">
+      <span class="section-tag">What I've Built</span>
+      <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Project 1: Clerkxpress -->
+      <div class="project-card reveal-up" style="--delay:0s">
+        <div class="pc-glow"></div>
+        <div class="pc-number">01</div>
+        <div class="pc-icon"><i class="fas fa-paw"></i></div>
+        <h3 class="pc-title">Clerkxpress</h3>
+        <p class="pc-subtitle">Dog License Management &amp; Microservices Platform</p>
+        <p class="pc-desc">
+          Full-stack Dog License Management System with end-to-end CRUD workflows,
+          containerised microservices, SSO authentication, and event-driven async messaging.
+        </p>
+        <div class="pc-tech">
+          <span>Next.js</span><span>Spring Boot</span><span>Docker</span>
+          <span>Kubernetes</span><span>Keycloak</span><span>PostgreSQL</span><span>RabbitMQ</span>
+        </div>
+        <div class="pc-highlights">
+          <div class="pch"><i class="fas fa-check-circle"></i> Docker + Kubernetes orchestration</div>
+          <div class="pch"><i class="fas fa-check-circle"></i> Keycloak SSO integration</div>
+          <div class="pch"><i class="fas fa-check-circle"></i> RabbitMQ event-driven messaging</div>
+        </div>
+        <div class="pc-footer">
+          <button class="pc-link arch-btn" data-modal="modal-clerkxpress" aria-label="View Architecture">
+            <i class="fas fa-project-diagram"></i> Architecture
+          </button>
+          <a href="https://clerkxpress.com/" target="_blank" class="pc-link pc-link-web">
+            <i class="fas fa-globe"></i> View on Web
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 2: AR Shopping -->
+      <div class="project-card reveal-up featured-project" style="--delay:0.15s">
+        <div class="pc-glow"></div>
+        <div class="pc-badge">Featured</div>
+        <div class="pc-number">02</div>
+        <div class="pc-icon"><i class="fas fa-vr-cardboard"></i></div>
+        <h3 class="pc-title">AR Shopping Assistant</h3>
+        <p class="pc-subtitle">Augmented Reality Shopping Experience</p>
+        <p class="pc-desc">
+          AR shopping assistant with real-time 3D product try-ons using WebXR and Three.js,
+          reducing customer decision time with real-time indoor navigation.
+        </p>
+        <div class="pc-tech">
+          <span>ReactJS</span><span>TailwindCSS</span><span>FastAPI</span>
+          <span>WebXR</span><span>Three.js</span>
+        </div>
+        <div class="pc-highlights">
+          <div class="pch"><i class="fas fa-check-circle"></i> Real-time 3D product try-ons</div>
+          <div class="pch"><i class="fas fa-check-circle"></i> WebXR AR integration</div>
+          <div class="pch"><i class="fas fa-check-circle"></i> Indoor navigation system</div>
+        </div>
+        <div class="pc-footer">
+          <button class="pc-link arch-btn" data-modal="modal-ar" aria-label="View Architecture">
+            <i class="fas fa-project-diagram"></i> Architecture
+          </button>
+          <a href="https://github.com/Eswar-04/AR-project" target="_blank" class="pc-link">
+            <i class="fab fa-github"></i> View Code
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 3: SocialConnect -->
+      <div class="project-card reveal-up" style="--delay:0.3s">
+        <div class="pc-glow"></div>
+        <div class="pc-number">03</div>
+        <div class="pc-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3 class="pc-title">SocialConnect</h3>
+        <p class="pc-subtitle">Real-Time Toxicity Detection &amp; Content Safety Platform</p>
+        <p class="pc-desc">
+          AI-powered social platform with real-time toxicity detection across text, image, voice,
+          and video using Google Gemini 2.5 Flash API with behavioral tracking and moderation.
+        </p>
+        <div class="pc-tech">
+          <span>React.js</span><span>Gemini API</span><span>Supabase</span><span>GenAI</span>
+        </div>
+        <div class="pc-highlights">
+          <div class="pch"><i class="fas fa-check-circle"></i> Gemini 2.5 Flash multimodal AI</div>
+          <div class="pch"><i class="fas fa-check-circle"></i> Toxicity streak &amp; moderation system</div>
+          <div class="pch"><i class="fas fa-check-circle"></i> Safe Mode &amp; Reward System</div>
+        </div>
+        <div class="pc-footer">
+          <button class="pc-link arch-btn" data-modal="modal-social" aria-label="View Architecture">
+            <i class="fas fa-project-diagram"></i> Architecture
+          </button>
+          <a href="https://github.com/Eswar-04/finalproject" target="_blank" class="pc-link">
+            <i class="fab fa-github"></i> View Code
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== EDUCATION ========== -->
+  <section id="education">
+    <div class="section-header reveal-up">
+      <span class="section-tag">My Background</span>
+      <h2 class="section-title">Education &amp; <span class="gradient-text">Achievements</span></h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal-left">
+        <div class="edu-icon"><i class="fas fa-university"></i></div>
+        <div class="edu-content">
+          <h3>B.Tech — Computer Science and Business Systems</h3>
+          <p class="edu-inst">Francis Xavier Engineering College</p>
+          <p class="edu-year">2022 – 2026</p>
+          <div class="edu-grade">
+            <span class="grade-label">CGPA</span>
+            <span class="grade-val">8.04 / 10</span>
+          </div>
+        </div>
+      </div>
+      <div class="edu-card reveal-right">
+        <div class="edu-icon"><i class="fas fa-school"></i></div>
+        <div class="edu-content">
+          <h3>HSC</h3>
+          <p class="edu-inst">Little Flower Matric Higher Secondary School</p>
+          <p class="edu-year">2021 – 2022</p>
+          <div class="edu-grade">
+            <span class="grade-label">Score</span>
+            <span class="grade-val">83.5%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="achievements-grid reveal-up">
+      <h3 class="ach-title">Certifications &amp; Achievements</h3>
+      <div class="ach-cards">
+        <div class="ach-card">
+          <div class="ach-icon gold"><i class="fas fa-trophy"></i></div>
+          <div class="ach-text">
+            <strong>1st Place Winner</strong>
+            <span>State-Level Project Presentation Competition (Tamil Nadu Inter-College)</span>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-icon blue"><i class="fas fa-award"></i></div>
+          <div class="ach-text">
+            <strong>NPTEL — HR Analytics</strong>
+            <span>Issued by IIT Kharagpur / Government of India · Elite Certification</span>
+          </div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-icon blue"><i class="fas fa-award"></i></div>
+          <div class="ach-text">
+            <strong>NPTEL — Internet of Things</strong>
+            <span>Issued by IIT / NIT Verified · Elite Certification — Advanced IoT Concepts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <div class="section-header reveal-up">
+      <span class="section-tag">Say Hello</span>
+      <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <p class="contact-intro">
+          I'm actively looking for full-time software engineering roles. Whether you have an
+          opportunity, a project idea, or just want to connect — my inbox is always open!
+        </p>
+        <div class="contact-items">
+          <a href="mailto:muthueswar04@gmail.com" class="contact-item">
+            <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+            <div class="ci-text">
+              <span class="ci-label">Email</span>
+              <span class="ci-val">muthueswar04@gmail.com</span>
+            </div>
+          </a>
+          <a href="tel:+918667382757" class="contact-item">
+            <div class="ci-icon"><i class="fas fa-phone"></i></div>
+            <div class="ci-text">
+              <span class="ci-label">Phone</span>
+              <span class="ci-val">+91 8667382757</span>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="ci-text">
+              <span class="ci-label">Location</span>
+              <span class="ci-val">Chennai, Tamil Nadu</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <a href="https://github.com/Eswar-04" target="_blank" class="cs-btn">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+          <a href="https://linkedin.com/in/muthu-eswar-u" target="_blank" class="cs-btn">
+            <i class="fab fa-linkedin-in"></i> LinkedIn
+          </a>
+          <button class="cs-btn cs-btn-resume" data-open-resume aria-label="View Resume">
+            <i class="fas fa-file-alt"></i> Resume
+          </button>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal-right">
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" placeholder="Job Opportunity / Collaboration" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="Hey Eswar, I'd love to connect about..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">
+            <span>Send Message</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-bracket">&lt;</span>Eswar<span class="logo-bracket">/&gt;</span>
+      </div>
+      <p class="footer-text">
+        Designed &amp; Built by <strong>Muthu Eswar U</strong> · Software Engineer
+      </p>
+      <div class="footer-socials">
+        <a href="https://github.com/Eswar-04" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/muthu-eswar-u" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:muthueswar04@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== RESUME MODAL ========== -->
+  <div class="resume-modal" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="resume-modal-backdrop"></div>
+    <div class="resume-modal-box">
+      <div class="resume-modal-header">
+        <div class="resume-modal-title-wrap">
+          <div class="resume-modal-icon"><i class="fas fa-file-alt"></i></div>
+          <div>
+            <h2 id="resume-modal-title">Resume</h2>
+            <p>Muthu Eswar U — Software Engineer</p>
+          </div>
+        </div>
+        <div class="resume-modal-actions">
+          <button class="resume-dl-btn" id="resumePrintBtn">
+            <i class="fas fa-download"></i> <span>Download PDF</span>
+          </button>
+          <button class="resume-modal-close" aria-label="Close modal">&times;</button>
+        </div>
+      </div>
+      <div class="resume-viewer">
+        <div class="resume-page" id="resumePage">
+
+          <!-- ---- RESUME PDF EMBED ---- -->
+          <iframe
+            src="./ESWAR_RESUME.pdf#toolbar=0&navpanes=0&scrollbar=1&view=FitH"
+            id="resumeIframe"
+            title="Muthu Eswar U Resume"
+            width="100%"
+            height="100%"
+            style="border:none; display:block; min-height:75vh; border-radius:8px;"
+          ></iframe>
+
+        </div><!-- end rv-page -->
+      </div><!-- end resume-viewer -->
+    </div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
